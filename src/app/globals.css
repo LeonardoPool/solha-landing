@@ -317,9 +317,75 @@ body {
   line-height: var(--text-nav-line);
 }
 
+/* ==========================================================================
+   COMPATIBILIDAD LENIS SMOOTH SCROLL
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* ==========================================================================
+   ANIMACIONES CSS PURAS (BOTONES ROLL-UP 32px Y SCROLL INDICATOR)
+   ========================================================================== */
+.solha-rolling-track {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--duration-solha-hover) var(--ease-solha-reveal);
+  will-change: transform;
+}
+
+.solha-rolling-btn:hover .solha-rolling-track,
+.solha-rolling-btn:focus-visible .solha-rolling-track {
+  transform: translate3d(0, -32px, 0);
+}
+
+@keyframes solha-scroll-dot {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  55% {
+    transform: translate3d(0, 22px, 0) scale(0.85);
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+}
+
+.solha-scroll-dot {
+  animation: solha-scroll-dot 1.8s var(--ease-solha-reveal) infinite;
+}
+
 /* Accesibilidad: preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .solha-rolling-track {
+    transition: none;
+  }
+
+  .solha-rolling-btn:hover .solha-rolling-track,
+  .solha-rolling-btn:focus-visible .solha-rolling-track {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .solha-scroll-dot {
+    animation: none;
   }
 }
