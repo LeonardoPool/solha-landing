@@ -44,6 +44,9 @@ export function GalleryLightbox({ images }: GalleryLightboxProps) {
   useEffect(() => {
     if (!selected) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeLightbox();
@@ -52,6 +55,7 @@ export function GalleryLightbox({ images }: GalleryLightboxProps) {
 
     window.addEventListener("keydown", handleKeyDown);
     return () => {
+      document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", handleKeyDown);
     };
   }, [selected, closeLightbox]);

@@ -1,19 +1,46 @@
-export default function HomePlaceholderPage() {
+import type { Metadata } from "next";
+import { StickyHeroCurtain } from "@/components/animations";
+import { FloatingWhatsApp, Footer, Header } from "@/components/layout";
+import {
+  HomeAmenitiesSection,
+  HomeHero,
+  HomeIntroKpiSection,
+  HomeLocationIntroSection,
+  HomeVideoCardsSection,
+  YucatanMapSection,
+} from "@/components/sections";
+
+export const metadata: Metadata = {
+  title: "Solhá",
+  description:
+    "Solhá es un desarrollo inspirado en la calma, la belleza y la pureza del entorno natural de Dzidzantún, Yucatán.",
+  alternates: {
+    canonical: "/",
+  },
+};
+
+export default function HomePage() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-solha-arena px-6 py-16 text-center text-solha-navy">
-      <div className="max-w-2xl space-y-4">
-        <p className="solha-nav-text uppercase tracking-widest text-solha-olive">
-          Solhá Residencial — Etapa 2: Sistema Visual
-        </p>
-        <h1 className="solha-h1 text-solha-navy">
-          Un refugio donde la tierra y el mar se encuentran en perfecta armonía.
-        </h1>
-        <p className="solha-body text-solha-navy">
-          Tokens globales, tipografías (Poppins e Inter) y recursos visuales
-          configurados. Las páginas completas se implementarán a partir de las
-          Etapas 4 y 5.
-        </p>
-      </div>
-    </main>
+    <div className="relative flex min-h-screen w-full flex-col bg-solha-body">
+      <Header defaultTheme="light" dynamicScrollTheme />
+
+      <main id="main-content" className="w-full flex-1">
+        <StickyHeroCurtain
+          hero={<HomeHero />}
+          heroHeaderTheme="light"
+          curtainHeaderTheme="dark"
+          curtainClassName="bg-solha-navy"
+        >
+          <HomeIntroKpiSection />
+          <HomeVideoCardsSection />
+          <HomeLocationIntroSection />
+          <YucatanMapSection />
+          <HomeAmenitiesSection />
+        </StickyHeroCurtain>
+      </main>
+
+      <Footer variant="sunset" />
+      <FloatingWhatsApp visible />
+    </div>
   );
 }

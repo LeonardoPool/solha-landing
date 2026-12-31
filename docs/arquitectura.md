@@ -31,15 +31,21 @@ solha-landing/
 │   └── solh-nextjs.zip          # Copia intacta de la exportación de Framer
 └── src/
     ├── app/
-    │   ├── layout.tsx           # RootLayout (Poppins, Inter, MotionProvider, GrainOverlay)
+    │   ├── layout.tsx           # RootLayout (Poppins, Inter, MotionProvider, GrainOverlay, skip-link, metadataBase)
     │   ├── globals.css          # Tokens CSS, @theme Tailwind 4, Lenis CSS, CSS animations
     │   ├── icon.png             # Favicon oficial App Router
-    │   └── page.tsx             # Placeholder (páginas completas en Etapa 5)
+    │   ├── page.tsx             # Ruta `/` (Landing principal completa + #mapa)
+    │   ├── cotizador/page.tsx   # Ruta `/cotizador` (vista estática preparada para IRIS)
+    │   ├── galeria/page.tsx     # Ruta `/galeria` (5 fotos originales + Lightbox)
+    │   ├── inversion/page.tsx   # Ruta `/inversion` (+ redirect permanente desde /inversi%C3%B3n)
+    │   ├── contacto/page.tsx    # Ruta `/contacto` (info + Google Maps + formulario visual)
+    │   ├── sitemap.ts           # Sitemap XML automático
+    │   └── robots.ts            # Robots.txt automático
     ├── components/
     │   ├── animations/          # Primitivos Motion + Lenis (Etapa 3)
     │   ├── ui/                  # Logos SVG, íconos Phosphor, AnimatedButton, tarjetas atómicas
     │   ├── layout/              # Header, MobileMenu, NavLink, Footer, CtaBanner, FloatingWhatsApp, GrainOverlay
-    │   └── sections/            # HomeHero, YucatanMapSection, GalleryLightbox, CotizadorPreview, ContactFormUI
+    │   └── sections/            # HomeHero, HomeIntroKpiSection, HomeVideoCardsSection, HomeLocationIntroSection, YucatanMapSection, HomeAmenitiesSection, InversionHeroSection, InversionUseCasesSection, ContactHeroSection, ContactFormSection, GalleryLightbox, CotizadorPreview, ContactFormUI
     ├── hooks/                   # useMediaQuery, useSolhaBreakpoint, useHeaderTheme
     ├── lib/                     # tokens.ts, assets.ts, navigation.ts
     └── types/                   # integrations.ts (contratos IRIS y Resend)

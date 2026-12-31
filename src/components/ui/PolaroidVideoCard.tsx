@@ -27,7 +27,7 @@ export function PolaroidVideoCard({
   return (
     <ScrollTiltCard initialRotate={initialRotate} className={className}>
       <article className="flex w-full flex-col items-center gap-5 rounded-card bg-solha-white px-[10px] pt-[10px] pb-5">
-        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[2px] bg-solha-navy/10">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-solha-navy/10">
           <video
             src={videoSrc}
             poster={posterSrc}

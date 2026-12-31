@@ -16,10 +16,12 @@ import { MobileMenu } from "./MobileMenu";
 export interface HeaderProps {
   /** Variante inicial en Desktop/Tablet ("light" = logo azul, "dark" = logo blanco Sepia) */
   defaultTheme?: HeaderTheme;
-  /** Variante fija/inicial en Phone (ej. "dark" en /cotizador y /galeria, "light" en /, /inversion, /contacto) */
+  /** Variante fija/inicial en Phone (ej. "dark" en /cotizador y /galeria, "light" en /inversion y /contacto) */
   phoneDefaultTheme?: HeaderTheme;
-  /** Activa cambio automático de variante según secciones `[data-header-theme]` al scrollear */
+  /** Activa cambio automático de variante en Desktop/Tablet según secciones `[data-header-theme]` */
   dynamicScrollTheme?: boolean;
+  /** Activa cambio automático de variante también en Phone (`<= 809.98px`) */
+  phoneDynamicScrollTheme?: boolean;
 }
 
 /**
@@ -34,6 +36,7 @@ export function Header({
   defaultTheme = "light",
   phoneDefaultTheme,
   dynamicScrollTheme = true,
+  phoneDynamicScrollTheme = true,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -42,10 +45,10 @@ export function Header({
     enabled: dynamicScrollTheme,
   });
 
-  const phoneTheme =
-    phoneDefaultTheme && !dynamicScrollTheme ? phoneDefaultTheme : activeTheme;
-  const resolvedPhoneDark =
-    phoneDefaultTheme === "dark" ? true : phoneTheme === "dark";
+  const resolvedPhoneTheme: HeaderTheme = phoneDynamicScrollTheme
+    ? activeTheme
+    : (phoneDefaultTheme ?? defaultTheme);
+  const resolvedPhoneDark = resolvedPhoneTheme === "dark";
 
   return (
     <>
