@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SOLHÁ RESIDENCIAL — DESIGN SYSTEM TOKENS (ETAPA 2)
+   Fuente de verdad: sitio publicado en Framer + auditoría Etapa 1 + ZIP ref.
+   ========================================================================== */
+
+:root {
+  /* --- Paleta de Colores: Superficies y Fondos --- */
+  --color-solha-body: #f4f4ea;           /* rgb(244, 244, 234) — Fondo base body */
+  --color-solha-arena: #fcfcf2;          /* rgb(252, 252, 242) — Superficie clara principal (--token-18f004aa) */
+  --color-solha-arena-warm: #e3e3cc;     /* rgb(227, 227, 204) — Botones arena, FAB WhatsApp, bordes claros (--token-12d3d31d) */
+  --color-solha-arena-hover: #e6e6cc;    /* rgb(230, 230, 204) — Stop gradiente CTA arena */
+  --color-solha-white: #ffffff;          /* rgb(255, 255, 255) — Polaroids, popover menú móvil, números KPI (--token-697a44c5) */
+
+  /* --- Paleta de Colores: Marca / Azul Marino --- */
+  --color-solha-navy: #203f56;           /* rgb(32, 63, 86) — Azul primario (--token-50020b16) */
+  --color-solha-navy-cta: #203f57;       /* rgb(32, 63, 87) — Fondo botón CTA oscuro */
+  --color-solha-navy-border: #417196;    /* rgb(65, 113, 150) — Borde 1px tarjetas KPI sobre azul */
+  --color-solha-sky: #83bbe6;            /* rgb(131, 187, 230) — Texto cuerpo / labels sobre azul (--token-0d9313cd) */
+  --color-solha-map-road: #52b7ff;       /* rgb(82, 183, 255) — Revelado radial de carreteras en #mapa */
+
+  /* --- Paleta de Colores: Neutros y Texto --- */
+  --color-solha-olive: #6b6b57;          /* rgb(107, 107, 87) — Subtítulos cards, hover nav (--token-fd58cfc7) */
+  --color-solha-nav-muted: #baba9b;      /* rgb(186, 186, 155) — Enlaces inactivos en barra de navegación */
+  --color-solha-neutral-dark: #222222;   /* rgb(34, 34, 34) — Neutro oscuro (--token-5221a166) */
+  --color-solha-neutral-gray: #7c7c7c;   /* rgb(124, 124, 124) — Neutro gris (--token-452f7a3b) */
+  --color-solha-input-placeholder: #999999; /* rgb(153, 153, 153) — Placeholder y chevron del formulario */
+  --color-solha-input-bg: rgba(187, 187, 187, 0.15); /* Fondo translúcido campos de formulario sobre navy */
+
+  /* --- Paleta de Colores: Footer y Barra Legal --- */
+  --color-solha-footer-bg: #121212;      /* rgb(18, 18, 18) — Fondo oscuro del footer */
+  --color-solha-footer-muted: #707070;   /* rgb(112, 112, 112) — Descripción INDOMO en footer */
+  --color-solha-footer-legal: #f0f6ff;   /* rgb(240, 246, 255) — Textos legales barra inferior (--token-551847e3) */
+
+  /* --- Colores exclusivos del logotipo INDOMO (solo en Footer) --- */
+  --color-indomo-cyan: #54c0e8;          /* rgb(84, 192, 232) */
+  --color-indomo-blue: #007cba;          /* rgb(0, 124, 186) */
+  --color-indomo-azure: #3a8dde;         /* rgb(58, 141, 222) */
+
+  /* --- Overlays y Transparencias --- */
+  --color-solha-lightbox-backdrop: rgba(0, 0, 0, 0.72);
+  --color-solha-overlay-soft: rgba(0, 0, 0, 0.4);
+  --opacity-grain: 0.05;
+
+  /* --- Tipografía --- */
+  --font-display: var(--font-poppins), "Poppins", sans-serif;
+  --font-body: var(--font-inter), "Inter", sans-serif;
+  --font-features-editorial: "blwf", "cv03", "cv04", "cv09", "cv11";
+
+  /* --- Escala Tipográfica (Desktop >= 1200px) --- */
+  --text-h1-size: 45px;
+  --text-h1-line: 54px;
+  --text-h1-track: -0.9px;
+
+  --text-h2-size: 35px;
+  --text-h2-line: 42px;
+  --text-h2-track: -0.7px;
+
+  --text-kpi-num-size: 52px;
+  --text-kpi-num-line: 52px;
+  --text-kpi-num-track: -1.56px;
+
+  --text-kpi-unit-size: 30px;
+  --text-kpi-unit-line: 48px;
+  --text-kpi-unit-track: -0.6px;
+
+  --text-card-title-size: 21px;
+  --text-card-title-line: 25.2px;
+
+  --text-amenity-title-size: 20px;
+  --text-amenity-title-line: 28px;
+  --text-amenity-title-track: -0.4px;
+
+  --text-body-size: 18px;
+  --text-body-line: 25.2px;
+  --text-body-track: -0.36px;
+
+  --text-cta-size: 16px;
+  --text-cta-line: 22.4px;
+  --text-cta-track: -0.32px;
+
+  --text-sub-size: 16px;
+  --text-sub-line: 19.2px;
+
+  --text-input-size: 14px;
+  --text-input-line: 16.8px;
+
+  --text-nav-size: 12px;
+  --text-nav-line: 16.8px;
+
+  /* --- Dimensiones, Contenedores y Espaciado --- */
+  --container-max: 1440px;
+  --container-inner: 1380px;
+  --container-footer: 1340px;
+  --container-fotos: 1200px;
+
+  --header-height-desktop: 76px;
+  --header-height-mobile: 78px;
+  --header-offset-top: 12px;
+  --anchor-offset-mapa: 180px;
+
+  --space-page-x: 30px;
+  --space-page-x-mobile: 20px;
+  --space-footer-x: 50px;
+  --space-section-top: 150px;
+  --space-section-bottom: 100px;
+
+  /* --- Radios de Borde --- */
+  --radius-cta: 2px;
+  --radius-card: 4px;
+  --radius-menu-cta: 8px;
+  --radius-popover: 10px;
+  --radius-gallery: 12px;
+  --radius-scroll-pill: 50px;
+  --radius-full: 99px;
+  --radius-map-pulse: 265px;
+
+  /* --- Sombras --- */
+  --shadow-mobile-menu: 0 10px 20px rgba(0, 0, 0, 0.05);
+
+  /* --- Capas Z-Index --- */
+  --z-base: 0;
+  --z-sticky-hero: 1;
+  --z-content-over: 2;
+  --z-fab-whatsapp: 4;
+  --z-header: 8;
+  --z-grain: 10;
+  --z-overlay-modal: 11;
+
+  /* --- Curvas y Duraciones de Movimiento (Referencia Framer) --- */
+  --ease-solha-reveal: cubic-bezier(0.44, 0, 0.15, 1);
+  --duration-solha-reveal: 1138ms;
+  --duration-solha-hover: 260ms;
+}
+
+/* Breakpoint Tablet de Framer: 810px – 1199.98px */
+@media (max-width: 1199.98px) {
+  :root {
+    --text-h1-size: 40px;
+    --text-h1-line: 48px;
+    --text-h1-track: -0.8px;
+  }
+}
+
+/* Breakpoint Phone (Mobile) de Framer: <= 809.98px (incluye 768×1024) */
+@media (max-width: 809.98px) {
+  :root {
+    --text-h1-size: 29px;
+    --text-h1-line: 34.8px;
+    --text-h1-track: -0.58px;
+
+    --text-h2-size: 25px;
+    --text-h2-line: 30px;
+    --text-h2-track: -0.5px;
+
+    --text-kpi-num-size: 29px;
+    --text-kpi-num-line: 29px;
+    --text-kpi-num-track: -0.87px;
+
+    --text-kpi-unit-size: 16px;
+    --text-kpi-unit-line: 25.6px;
+    --text-kpi-unit-track: -0.32px;
+
+    --space-page-x: 20px;
+    --space-footer-x: 20px;
+  }
+}
+
+/* ==========================================================================
+   TAILWIND CSS v4 — THEME MAPPING
+   ========================================================================== */
+@theme inline {
+  /* Colores SOLHÁ */
+  --color-solha-body: var(--color-solha-body);
+  --color-solha-arena: var(--color-solha-arena);
+  --color-solha-arena-warm: var(--color-solha-arena-warm);
+  --color-solha-arena-hover: var(--color-solha-arena-hover);
+  --color-solha-white: var(--color-solha-white);
+  --color-solha-navy: var(--color-solha-navy);
+  --color-solha-navy-cta: var(--color-solha-navy-cta);
+  --color-solha-navy-border: var(--color-solha-navy-border);
+  --color-solha-sky: var(--color-solha-sky);
+  --color-solha-map-road: var(--color-solha-map-road);
+  --color-solha-olive: var(--color-solha-olive);
+  --color-solha-nav-muted: var(--color-solha-nav-muted);
+  --color-solha-neutral-dark: var(--color-solha-neutral-dark);
+  --color-solha-neutral-gray: var(--color-solha-neutral-gray);
+  --color-solha-input-placeholder: var(--color-solha-input-placeholder);
+  --color-solha-footer-bg: var(--color-solha-footer-bg);
+  --color-solha-footer-muted: var(--color-solha-footer-muted);
+  --color-solha-footer-legal: var(--color-solha-footer-legal);
+
+  /* Familias tipográficas */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+
+  /* Breakpoints exactos de Framer (Phone <= 809.98px, Tablet 810-1199.98px, Desktop >= 1200px) */
+  --breakpoint-tablet: 810px;
+  --breakpoint-desktop: 1200px;
+
+  /* Radios */
+  --radius-cta: var(--radius-cta);
+  --radius-card: var(--radius-card);
+  --radius-menu-cta: var(--radius-menu-cta);
+  --radius-popover: var(--radius-popover);
+  --radius-gallery: var(--radius-gallery);
+  --radius-scroll-pill: var(--radius-scroll-pill);
+
+  /* Sombras */
+  --shadow-mobile-menu: var(--shadow-mobile-menu);
+}
+
+/* ==========================================================================
+   ESTILOS BASE GLOBALES
+   ========================================================================== */
+html {
+  background-color: var(--color-solha-body);
+  color: var(--color-solha-navy);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-solha-body);
+  color: var(--color-solha-navy);
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+#mapa {
+  scroll-margin-top: var(--anchor-offset-mapa);
+}
+
+#form {
+  scroll-margin-top: 96px;
+}
+
+/* ==========================================================================
+   UTILIDADES TIPOGRÁFICAS SEMÁNTICAS DE SOLHÁ
+   ========================================================================== */
+.solha-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1-size);
+  font-weight: 800;
+  line-height: var(--text-h1-line);
+  letter-spacing: var(--text-h1-track);
+  font-feature-settings: var(--font-features-editorial);
+}
+
+.solha-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2-size);
+  font-weight: 800;
+  line-height: var(--text-h2-line);
+  letter-spacing: var(--text-h2-track);
+  font-feature-settings: var(--font-features-editorial);
+}
+
+.solha-body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  font-weight: 500;
+  line-height: var(--text-body-line);
+  letter-spacing: var(--text-body-track);
+  font-feature-settings: var(--font-features-editorial);
+}
+
+.solha-kpi-number {
+  font-family: var(--font-body);
+  font-size: var(--text-kpi-num-size);
+  font-weight: 700;
+  line-height: var(--text-kpi-num-line);
+  letter-spacing: var(--text-kpi-num-track);
+}
+
+.solha-kpi-unit {
+  font-family: var(--font-body);
+  font-size: var(--text-kpi-unit-size);
+  font-weight: 400;
+  line-height: var(--text-kpi-unit-line);
+  letter-spacing: var(--text-kpi-unit-track);
+  font-feature-settings: var(--font-features-editorial);
+}
+
+.solha-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-card-title-size);
+  font-weight: 700;
+  line-height: var(--text-card-title-line);
+}
+
+.solha-amenity-title {
+  font-family: var(--font-body);
+  font-size: var(--text-amenity-title-size);
+  font-weight: 700;
+  line-height: var(--text-amenity-title-line);
+  letter-spacing: var(--text-amenity-title-track);
+}
+
+.solha-cta-text {
+  font-family: var(--font-body);
+  font-size: var(--text-cta-size);
+  font-weight: 500;
+  line-height: var(--text-cta-line);
+  letter-spacing: var(--text-cta-track);
+}
+
+.solha-nav-text {
+  font-family: var(--font-display);
+  font-size: var(--text-nav-size);
+  font-weight: 600;
+  line-height: var(--text-nav-line);
+}
+
+/* Accesibilidad: preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
